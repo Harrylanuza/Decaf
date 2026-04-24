@@ -12,7 +12,6 @@
 		000000000000000000000061 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000023 /* ContentView.swift */; };
 		000000000000000000000062 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000031 /* Artwork.swift */; };
 		000000000000000000000063 /* FavoriteItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000032 /* FavoriteItem.swift */; };
-		0000000000000000000000A9 /* PinchZoomSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A8 /* PinchZoomSurface.swift */; };
 		000000000000000000000066 /* ArtworkCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000041 /* ArtworkCard.swift */; };
 		000000000000000000000067 /* FavoriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000042 /* FavoriteButton.swift */; };
 		000000000000000000000068 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000043 /* FavoritesView.swift */; };
@@ -59,7 +58,6 @@
 		000000000000000000000053 /* RijksmuseumService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RijksmuseumService.swift; sourceTree = "<group>"; };
 		000000000000000000000054 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
 		000000000000000000000055 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
-		0000000000000000000000A8 /* PinchZoomSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinchZoomSurface.swift; sourceTree = "<group>"; };
 		000000000000000000000056 /* ShareButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareButton.swift; sourceTree = "<group>"; };
 		000000000000000000000057 /* ArtInstituteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtInstituteService.swift; sourceTree = "<group>"; };
 		000000000000000000000058 /* ImageDimensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageDimensions.swift; sourceTree = "<group>"; };
@@ -143,7 +141,6 @@
 				0000000000000000000000A4 /* AppIconPreview.swift */,
 				000000000000000000000046 /* OnboardingView.swift */,
 				000000000000000000000056 /* ShareButton.swift */,
-				0000000000000000000000A8 /* PinchZoomSurface.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -258,7 +255,6 @@
 				000000000000000000000082 /* ImageStore.swift in Sources */,
 				000000000000000000000083 /* NetworkMonitor.swift in Sources */,
 				000000000000000000000084 /* ShareButton.swift in Sources */,
-				0000000000000000000000A9 /* PinchZoomSurface.swift in Sources */,
 				000000000000000000000085 /* ArtInstituteService.swift in Sources */,
 				000000000000000000000086 /* ImageDimensions.swift in Sources */,
 				000000000000000000000093 /* NGAService.swift in Sources */,
