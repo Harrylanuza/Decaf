@@ -27,6 +27,7 @@ struct PinchZoomSurface: UIViewRepresentable {
         private var overlayWindow: UIWindow?
         private var zoomView: UIView?
         private var originalFrame: CGRect = .zero
+        private var viewToHide: UIView?
 
         @objc func handlePinch(_ gr: UIPinchGestureRecognizer) {
             guard let sourceView = gr.view else { return }
@@ -51,13 +52,20 @@ struct PinchZoomSurface: UIViewRepresentable {
                 existing.isHidden = true
                 overlayWindow = nil
                 zoomView = nil
+                viewToHide?.alpha = 1
+                viewToHide = nil
             }
 
             guard let windowScene = sourceView.window?.windowScene,
                   let keyWindow = windowScene.windows.first(where: { $0.isKeyWindow })
             else { return }
 
-            let frame = sourceView.convert(sourceView.bounds, to: nil)
+            // layer.convert accounts for CALayer transforms applied by SwiftUI's .offset
+            // modifier, which UIView.convert ignores. Clamp to screen bounds so the
+            // snapshot never tries to capture off-screen content from adjacent pages.
+            let rawFrame = sourceView.layer.convert(sourceView.layer.bounds, to: nil)
+            let frame = rawFrame.intersection(windowScene.screen.bounds)
+            guard !frame.isNull, frame.width > 0, frame.height > 0 else { return }
             originalFrame = frame
 
             guard let snapshot = makeSnapshot(window: keyWindow, rect: frame) else { return }
@@ -83,6 +91,15 @@ struct PinchZoomSurface: UIViewRepresentable {
             overlay.isHidden = false
             overlayWindow = overlay
             zoomView = zv
+
+            // Hide the original painting now that the snapshot covers it.
+            // Going up 2 levels from PinchZoomSurface reaches the SwiftUI host view
+            // that renders the full AsyncImage chain (painting + overlays).
+            // UIKit guarantees the active gesture keeps firing through .ended even
+            // after an ancestor's alpha becomes 0.
+            let toHide = sourceView.superview?.superview
+            toHide?.alpha = 0
+            viewToHide = toHide
         }
 
         private func updateZoom(recognizer: UIPinchGestureRecognizer) {
@@ -111,6 +128,10 @@ struct PinchZoomSurface: UIViewRepresentable {
                 completion: { _ in
                     overlay.isHidden = true
                     self.overlayWindow = nil
+                    // Restore the original painting only after the overlay is gone,
+                    // so the transition from snapshot to real view is invisible.
+                    self.viewToHide?.alpha = 1
+                    self.viewToHide = nil
                 }
             )
         }
