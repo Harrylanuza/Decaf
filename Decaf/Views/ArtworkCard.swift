@@ -120,6 +120,7 @@ struct ArtworkCard: View {
                 .offset(y: cupOffset)
                 .allowsHitTesting(false)
             }
+            .overlay { PinchZoomSurface() }
         }
     }
 
