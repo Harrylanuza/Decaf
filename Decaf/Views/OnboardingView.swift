@@ -31,7 +31,7 @@ struct OnboardingView: View {
 
                     slide(
                         title: "Share and explore.",
-                        body: "Tap the paper plane to share a painting with someone you care about.",
+                        body: "Tap the paper plane to share a painting.",
                         secondBody: "Tap the museum credit at the bottom of any painting to learn more about the work and the artist."
                     )
                     .tag(3)
