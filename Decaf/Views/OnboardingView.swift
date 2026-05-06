@@ -18,13 +18,26 @@ struct OnboardingView: View {
                     .tag(0)
 
                     slide(
-                        title: "Simple by design.",
-                        body: "Swipe through paintings at your own pace. Double tap or use the cup icon to save what stays with you. Revisit the paintings you love in your cup below, and share the ones others will love with the paper plane."
+                        title: "Swipe to explore.",
+                        body: "Scroll through paintings at your own pace. It's a giant shuffle of art. No algorithms to show you exactly what you want to see, and no ads ever."
                     )
                     .tag(1)
 
+                    slide(
+                        title: "Save your favorites.",
+                        body: "Double tap a painting or tap the cup icon to save it to your collection. Revisit everything you've saved in Your Cup anytime."
+                    )
+                    .tag(2)
+
+                    slide(
+                        title: "Share and explore.",
+                        body: "Tap the paper plane to share a painting with someone you care about.",
+                        secondBody: "Tap the museum credit at the bottom of any painting to learn more about the work and the artist."
+                    )
+                    .tag(3)
+
                     finalSlide
-                        .tag(2)
+                        .tag(4)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
 
@@ -33,8 +46,8 @@ struct OnboardingView: View {
                     pageIndicator
 
                     beginButton
-                        .opacity(page == 2 ? 1 : 0)
-                        .allowsHitTesting(page == 2)
+                        .opacity(page == 4 ? 1 : 0)
+                        .allowsHitTesting(page == 4)
                         .animation(.easeInOut(duration: 0.4), value: page)
                 }
                 .padding(.bottom, 56)
@@ -44,7 +57,7 @@ struct OnboardingView: View {
 
     // MARK: - Slides
 
-    private func slide(title: String, body: String) -> some View {
+    private func slide(title: String, body: String, secondBody: String? = nil) -> some View {
         VStack(spacing: 0) {
             Spacer()
 
@@ -59,6 +72,14 @@ struct OnboardingView: View {
                     .foregroundStyle(Theme.body)
                     .multilineTextAlignment(.center)
                     .lineSpacing(5)
+
+                if let secondBody {
+                    Text(secondBody)
+                        .font(.system(.callout))
+                        .foregroundStyle(Theme.body)
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(5)
+                }
             }
             .padding(.horizontal, 48)
             .frame(maxWidth: 560)
@@ -90,7 +111,7 @@ struct OnboardingView: View {
     // Three thin rules — typographic rather than dot-based.
     private var pageIndicator: some View {
         HStack(spacing: 10) {
-            ForEach(0..<3, id: \.self) { i in
+            ForEach(0..<5, id: \.self) { i in
                 Rectangle()
                     .fill(page == i ? Theme.body : Theme.body.opacity(0.22))
                     .frame(width: 20, height: 1)
