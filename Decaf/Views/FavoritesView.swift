@@ -6,6 +6,7 @@ struct FavoritesView: View {
     private var favorites: [FavoriteItem]
 
     @State private var selectedItem: FavoriteItem?
+    @State private var showingAbout = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -18,6 +19,7 @@ struct FavoritesView: View {
                 grid
             }
         }
+        .sheet(isPresented: $showingAbout) { AboutView() }
         .fullScreenCover(item: $selectedItem) { item in
             if let artwork = item.asArtwork {
                 CupDetailView(artwork: artwork)
@@ -53,13 +55,24 @@ struct FavoritesView: View {
         let columnCount = horizontalSizeClass == .regular ? 4 : 2
         let columns = Array(repeating: GridItem(.flexible(), spacing: 3), count: columnCount)
         return ScrollView(.vertical, showsIndicators: false) {
-            LazyVGrid(columns: columns, spacing: 3) {
-                ForEach(validFavorites) { item in
-                    ThumbnailCell(item: item)
-                        .aspectRatio(1, contentMode: .fit)
-                        .contentShape(Rectangle())
-                        .onTapGesture { selectedItem = item }
+            VStack(spacing: 0) {
+                LazyVGrid(columns: columns, spacing: 3) {
+                    ForEach(validFavorites) { item in
+                        ThumbnailCell(item: item)
+                            .aspectRatio(1, contentMode: .fit)
+                            .contentShape(Rectangle())
+                            .onTapGesture { selectedItem = item }
+                    }
                 }
+
+                Button { showingAbout = true } label: {
+                    Text("About Decaf")
+                        .font(.system(.caption, design: .serif))
+                        .foregroundStyle(Theme.muted)
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 24)
+                .padding(.bottom, 48)
             }
         }
     }
