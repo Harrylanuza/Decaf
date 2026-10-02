@@ -7,6 +7,7 @@ struct DecafApp: App {
     // @State keeps a single NetworkMonitor instance alive across SwiftUI's
     // body re-evaluations of the App struct, which is a value type.
     @State private var network = NetworkMonitor()
+    @State private var tipStore = TipStore()
 
     init() {
         do {
@@ -34,6 +35,7 @@ struct DecafApp: App {
                 .modelContainer(container)
                 .preferredColorScheme(.light)
                 .environment(network)
+                .environment(tipStore)
         }
     }
 }

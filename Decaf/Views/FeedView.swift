@@ -7,6 +7,7 @@ struct FeedView: View {
     @State private var isLoading = true
     @State private var isFetchingMore = false
     @State private var fetchError: Error?
+    @State private var showingAbout = false
 
     @Environment(NetworkMonitor.self) private var network
     @Environment(\.modelContext) private var modelContext
@@ -26,6 +27,7 @@ struct FeedView: View {
             }
         }
         .task { await load() }
+        .sheet(isPresented: $showingAbout) { AboutView() }
     }
 
     // MARK: - Subviews
@@ -57,6 +59,22 @@ struct FeedView: View {
                 }
             }
         }
+        .overlay(alignment: .topTrailing) {
+            infoButton
+                .padding(.top, 60)
+                .padding(.trailing, 15)
+        }
+    }
+
+    private var infoButton: some View {
+        Button { showingAbout = true } label: {
+            Image(systemName: "info.circle")
+                .font(.system(size: 17, weight: .light))
+                .foregroundStyle(Theme.muted.opacity(0.7))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     /// Structural skeleton that mirrors ArtworkCard's layout so BrewingView

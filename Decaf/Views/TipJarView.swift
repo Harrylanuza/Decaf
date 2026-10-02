@@ -5,7 +5,7 @@ struct TipJarView: View {
     let store: TipStore
     let dismiss: () -> Void
     let title: String
-    let body: String
+    let message: String
 
     @State private var purchasingID: String?
 
@@ -21,7 +21,7 @@ struct TipJarView: View {
                             .foregroundStyle(Theme.ink)
                             .multilineTextAlignment(.center)
 
-                        Text(body)
+                        Text(message)
                             .font(.system(.callout))
                             .foregroundStyle(Theme.body)
                             .multilineTextAlignment(.center)
