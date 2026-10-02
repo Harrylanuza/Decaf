@@ -54,7 +54,7 @@ struct AboutView: View {
                 store: store,
                 dismiss: { showingTipJar = false },
                 title: "Enjoying Decaf?",
-                message: "Tips from people who love the app help us grow the collection, get it in front of more people, and uphold our promise of no ads. No pressure either way."
+                message: "Tips from people who love the app help us grow the collection, get it in front of more people, and uphold our promise of no ads."
             )
         }
     }
