@@ -6,6 +6,7 @@ struct TipJarView: View {
     let dismiss: () -> Void
     let title: String
     let message: String
+    var dismissLabel: String = "Maybe later"
 
     @State private var purchasingID: String?
 
@@ -123,7 +124,7 @@ struct TipJarView: View {
         Button {
             dismiss()
         } label: {
-            Text("Maybe later")
+            Text(dismissLabel)
                 .font(.system(.callout, design: .serif))
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 40)

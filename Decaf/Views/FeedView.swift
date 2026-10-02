@@ -8,6 +8,10 @@ struct FeedView: View {
     @State private var isFetchingMore = false
     @State private var fetchError: Error?
     @State private var showingAbout = false
+    @State private var showingTipTier1 = false
+    @State private var showingTipTier2 = false
+
+    @Environment(TipStore.self) private var tipStore
 
     @Environment(NetworkMonitor.self) private var network
     @Environment(\.modelContext) private var modelContext
@@ -28,6 +32,23 @@ struct FeedView: View {
         }
         .task { await load() }
         .sheet(isPresented: $showingAbout) { AboutView() }
+        .sheet(isPresented: $showingTipTier1) {
+            TipJarView(
+                store: tipStore,
+                dismiss: { showingTipTier1 = false },
+                title: "Enjoying Decaf?",
+                message: "Tips from people who love the app help us grow the collection, get it in front of more people, and uphold our promise of no ads. No pressure either way."
+            )
+        }
+        .sheet(isPresented: $showingTipTier2) {
+            TipJarView(
+                store: tipStore,
+                dismiss: { showingTipTier2 = false },
+                title: "You've saved 25 paintings.",
+                message: "That means a lot to us. If you've gotten something out of Decaf, this is our one last ask — a small tip goes a long way. Thank you for spending time here.",
+                dismissLabel: "No thanks"
+            )
+        }
     }
 
     // MARK: - Subviews
@@ -43,6 +64,16 @@ struct FeedView: View {
                 artworks.removeAll { $0.id == id }
                 seenIDs.insert(id)
                 SeenStore.record(id)
+            },
+            onPaintingAppeared: {
+                TipTrigger.incrementPaintingsViewed()
+                if TipTrigger.checkTier1() {
+                    TipTrigger.markTier1Shown()
+                    showingTipTier1 = true
+                }
+            },
+            onSaveTriggeredTip: {
+                showingTipTier2 = true
             }
         )
         .ignoresSafeArea(edges: .top)
@@ -260,13 +291,17 @@ private struct VerticalPageFeed: UIViewControllerRepresentable {
     let modelContainer: ModelContainer
     let onNearEnd: () -> Void
     let onImageFailure: (String) -> Void
+    let onPaintingAppeared: () -> Void
+    let onSaveTriggeredTip: () -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
             artworks: artworks,
             modelContainer: modelContainer,
             onNearEnd: onNearEnd,
-            onImageFailure: onImageFailure
+            onImageFailure: onImageFailure,
+            onPaintingAppeared: onPaintingAppeared,
+            onSaveTriggeredTip: onSaveTriggeredTip
         )
     }
 
@@ -296,9 +331,11 @@ private struct VerticalPageFeed: UIViewControllerRepresentable {
 
         // Update the coordinator before anything else so data-source callbacks
         // that fire during setViewControllers see the fresh array.
-        coordinator.artworks       = artworks
-        coordinator.onNearEnd      = onNearEnd
-        coordinator.onImageFailure = onImageFailure
+        coordinator.artworks            = artworks
+        coordinator.onNearEnd           = onNearEnd
+        coordinator.onImageFailure      = onImageFailure
+        coordinator.onPaintingAppeared  = onPaintingAppeared
+        coordinator.onSaveTriggeredTip  = onSaveTriggeredTip
 
         if artworks.count > previousCount {
             // When a fetchMore batch arrives, UIPageViewController still holds a
@@ -341,6 +378,8 @@ private struct VerticalPageFeed: UIViewControllerRepresentable {
         let modelContainer: ModelContainer
         var onNearEnd: () -> Void
         var onImageFailure: (String) -> Void
+        var onPaintingAppeared: () -> Void
+        var onSaveTriggeredTip: () -> Void
         /// The index of the page the user last settled on. Updated by the
         /// delegate so updateUIViewController always has a reliable position
         /// to restore — even if UIPageViewController's viewControllers array
@@ -351,12 +390,16 @@ private struct VerticalPageFeed: UIViewControllerRepresentable {
             artworks: [Artwork],
             modelContainer: ModelContainer,
             onNearEnd: @escaping () -> Void,
-            onImageFailure: @escaping (String) -> Void
+            onImageFailure: @escaping (String) -> Void,
+            onPaintingAppeared: @escaping () -> Void,
+            onSaveTriggeredTip: @escaping () -> Void
         ) {
-            self.artworks       = artworks
-            self.modelContainer = modelContainer
-            self.onNearEnd      = onNearEnd
-            self.onImageFailure = onImageFailure
+            self.artworks           = artworks
+            self.modelContainer     = modelContainer
+            self.onNearEnd          = onNearEnd
+            self.onImageFailure     = onImageFailure
+            self.onPaintingAppeared = onPaintingAppeared
+            self.onSaveTriggeredTip = onSaveTriggeredTip
         }
 
         /// Builds a hosting controller for the artwork at the given index.
@@ -366,7 +409,9 @@ private struct VerticalPageFeed: UIViewControllerRepresentable {
             guard index >= 0, index < artworks.count else { return nil }
             let artwork = artworks[index]
             var card = ArtworkCard(artwork: artwork)
-            card.onImageFailure = { [weak self] in self?.onImageFailure(artwork.id) }
+            card.onImageFailure    = { [weak self] in self?.onImageFailure(artwork.id) }
+            card.onAppeared        = { [weak self] in self?.onPaintingAppeared() }
+            card.onSaveTriggeredTip = { [weak self] in self?.onSaveTriggeredTip() }
             let vc = UIHostingController(
                 rootView: card
                     .modelContainer(modelContainer)

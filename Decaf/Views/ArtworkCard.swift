@@ -6,6 +6,8 @@ struct ArtworkCard: View {
     /// Called once when the artwork's image fails to load. The feed uses this
     /// to silently remove the card so the user never sees a broken placeholder.
     var onImageFailure: (() -> Void)? = nil
+    var onAppeared: (() -> Void)? = nil
+    var onSaveTriggeredTip: (() -> Void)? = nil
     // Double-tap save confirmation state
     @State private var titleExpanded = false
     @State private var cupOpacity: Double = 0
@@ -38,7 +40,7 @@ struct ArtworkCard: View {
                     // natural anchor, and the caption below is a separate view.
                     .overlay(alignment: .bottom) {
                         HStack(spacing: 0) {
-                            FavoriteButton(artwork: artwork, onSave: animateSaveCup)
+                            FavoriteButton(artwork: artwork, onSave: animateSaveCup, onSaveTriggeredTip: onSaveTriggeredTip)
                             Spacer()
                             ShareButton(artwork: artwork)
                         }
@@ -51,6 +53,7 @@ struct ArtworkCard: View {
             .background(Theme.background)
             .clipped()
         }
+        .onAppear { onAppeared?() }
     }
 
     // MARK: - Subviews

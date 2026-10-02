@@ -6,13 +6,15 @@ struct FavoriteButton: View {
     /// Called when the button adds a new favourite (not when it removes one).
     /// ArtworkCard uses this to trigger the save-confirmation animation.
     var onSave: (() -> Void)? = nil
+    var onSaveTriggeredTip: (() -> Void)? = nil
 
     @Environment(\.modelContext) private var context
     @Query private var matches: [FavoriteItem]
 
-    init(artwork: Artwork, onSave: (() -> Void)? = nil) {
-        self.artwork = artwork
-        self.onSave  = onSave
+    init(artwork: Artwork, onSave: (() -> Void)? = nil, onSaveTriggeredTip: (() -> Void)? = nil) {
+        self.artwork            = artwork
+        self.onSave             = onSave
+        self.onSaveTriggeredTip = onSaveTriggeredTip
         let id = artwork.id
         _matches = Query(filter: #Predicate<FavoriteItem> { $0.artworkID == id })
     }
@@ -39,6 +41,11 @@ struct FavoriteButton: View {
             let item = FavoriteItem(from: artwork)
             context.insert(item)
             onSave?()
+            TipTrigger.incrementPaintingsSaved()
+            if TipTrigger.checkTier2() {
+                TipTrigger.markTier2Shown()
+                onSaveTriggeredTip?()
+            }
             // Download and cache the image in the background so the artwork
             // is fully available offline.  The insert is immediate so the UI
             // responds instantly; localImagePath is set once the file is ready.
