@@ -60,6 +60,12 @@ struct TipJarView: View {
         }
     }
 
+    private static let roundLabels: [String: String] = [
+        "com.harrylanuza.app.tip.small":  "$2",
+        "com.harrylanuza.app.tip.medium": "$5",
+        "com.harrylanuza.app.tip.large":  "$10"
+    ]
+
     // MARK: - Tip buttons
 
     @ViewBuilder
@@ -93,7 +99,7 @@ struct TipJarView: View {
                         .tint(Theme.body)
                 } else {
                     VStack(spacing: 4) {
-                        Text(product.displayPrice)
+                        Text(Self.roundLabels[product.id] ?? product.displayPrice)
                             .font(.system(.callout, design: .serif))
                             .foregroundStyle(Theme.ink)
 
