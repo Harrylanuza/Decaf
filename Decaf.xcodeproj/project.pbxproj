@@ -38,6 +38,10 @@
 		0000000000000000000000A3 /* BelvedereService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A2 /* BelvedereService.swift */; };
 		0000000000000000000000A5 /* AppIconPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A4 /* AppIconPreview.swift */; };
 		0000000000000000000000A7 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000A6 /* PrivacyInfo.xcprivacy */; };
+		039A66E1307070450022E6B1 /* TipStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039A66E0307070450022E6B1 /* TipStore.swift */; };
+		039A66E3307070880022E6B1 /* TipTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039A66E2307070880022E6B1 /* TipTrigger.swift */; };
+		039A66E53070779C0022E6B1 /* TipJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039A66E43070779C0022E6B1 /* TipJarView.swift */; };
+		039A66E7307077AC0022E6B1 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039A66E6307077AC0022E6B1 /* AboutView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +77,10 @@
 		0000000000000000000000A2 /* BelvedereService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelvedereService.swift; sourceTree = "<group>"; };
 		0000000000000000000000A4 /* AppIconPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconPreview.swift; sourceTree = "<group>"; };
 		0000000000000000000000A6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		039A66E0307070450022E6B1 /* TipStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipStore.swift; sourceTree = "<group>"; };
+		039A66E2307070880022E6B1 /* TipTrigger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTrigger.swift; sourceTree = "<group>"; };
+		039A66E43070779C0022E6B1 /* TipJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJarView.swift; sourceTree = "<group>"; };
+		039A66E6307077AC0022E6B1 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,6 +141,8 @@
 		000000000000000000000040 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				039A66E6307077AC0022E6B1 /* AboutView.swift */,
+				039A66E43070779C0022E6B1 /* TipJarView.swift */,
 				000000000000000000000041 /* ArtworkCard.swift */,
 				000000000000000000000047 /* BrewingView.swift */,
 				000000000000000000000042 /* FavoriteButton.swift */,
@@ -148,6 +158,8 @@
 		000000000000000000000050 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				039A66E2307070880022E6B1 /* TipTrigger.swift */,
+				039A66E0307070450022E6B1 /* TipStore.swift */,
 				000000000000000000000057 /* ArtInstituteService.swift */,
 				000000000000000000000058 /* ImageDimensions.swift */,
 				000000000000000000000054 /* ImageStore.swift */,
@@ -239,7 +251,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				000000000000000000000060 /* DecafApp.swift in Sources */,
+				039A66E1307070450022E6B1 /* TipStore.swift in Sources */,
 				000000000000000000000061 /* ContentView.swift in Sources */,
+				039A66E7307077AC0022E6B1 /* AboutView.swift in Sources */,
 				000000000000000000000062 /* Artwork.swift in Sources */,
 				000000000000000000000063 /* FavoriteItem.swift in Sources */,
 				000000000000000000000066 /* ArtworkCard.swift in Sources */,
@@ -257,7 +271,9 @@
 				000000000000000000000084 /* ShareButton.swift in Sources */,
 				000000000000000000000085 /* ArtInstituteService.swift in Sources */,
 				000000000000000000000086 /* ImageDimensions.swift in Sources */,
+				039A66E53070779C0022E6B1 /* TipJarView.swift in Sources */,
 				000000000000000000000093 /* NGAService.swift in Sources */,
+				039A66E3307070880022E6B1 /* TipTrigger.swift in Sources */,
 				000000000000000000000099 /* SAAMService.swift in Sources */,
 				000000000000000000000009B /* FSGService.swift in Sources */,
 				00000000000000000000009D /* ClevelandService.swift in Sources */,
@@ -411,7 +427,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.harrylanuza.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -441,7 +457,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.harrylanuza.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
