@@ -10,6 +10,9 @@ struct DecafApp: App {
     @State private var tipStore = TipStore()
 
     init() {
+        #if DEBUG
+        TipTrigger.resetForTesting()
+        #endif
         do {
             container = try ModelContainer(for: FavoriteItem.self)
         } catch {

@@ -12,6 +12,16 @@ enum TipTrigger {
         static let lastTipPromptDate = "tip.lastTipPromptDate"
     }
 
+    // MARK: - Thresholds
+
+    #if DEBUG
+    private static let tier1ViewThreshold = 3
+    private static let tier2SaveThreshold = 2
+    #else
+    private static let tier1ViewThreshold = 50
+    private static let tier2SaveThreshold = 25
+    #endif
+
     // MARK: - Counters
 
     static func incrementPaintingsViewed() {
@@ -29,13 +39,13 @@ enum TipTrigger {
     static func checkTier1() -> Bool {
         let viewed = UserDefaults.standard.integer(forKey: Keys.paintingsViewed)
         let shown  = UserDefaults.standard.bool(forKey: Keys.hasTier1Shown)
-        return viewed >= 50 && !shown && !isOnCooldown
+        return viewed >= tier1ViewThreshold && !shown && !isOnCooldown
     }
 
     static func checkTier2() -> Bool {
         let saved = UserDefaults.standard.integer(forKey: Keys.paintingsSaved)
         let shown = UserDefaults.standard.bool(forKey: Keys.hasTier2Shown)
-        return saved >= 25 && !shown && !isOnCooldown
+        return saved >= tier2SaveThreshold && !shown && !isOnCooldown
     }
 
     // MARK: - Mark shown
@@ -58,4 +68,19 @@ enum TipTrigger {
         }
         return Date.now.timeIntervalSince(last) < 30 * 24 * 60 * 60
     }
+
+    // MARK: - Testing
+
+    #if DEBUG
+    /// Clears tip counters, shown flags and the cooldown date so the prompts
+    /// can be exercised from scratch. Touches only tip keys, never favourites.
+    static func resetForTesting() {
+        let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: Keys.paintingsViewed)
+        defaults.removeObject(forKey: Keys.paintingsSaved)
+        defaults.removeObject(forKey: Keys.hasTier1Shown)
+        defaults.removeObject(forKey: Keys.hasTier2Shown)
+        defaults.removeObject(forKey: Keys.lastTipPromptDate)
+    }
+    #endif
 }
