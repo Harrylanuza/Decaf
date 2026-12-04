@@ -87,7 +87,6 @@ struct TipJarView: View {
 
     private func tipButton(for product: Product) -> some View {
         let isThisOne = purchasingID == product.id
-        let isMostPopular = product.id == "com.harrylanuza.app.tip.medium"
 
         return Button {
             purchasingID = product.id
@@ -98,17 +97,9 @@ struct TipJarView: View {
                     ProgressView()
                         .tint(Theme.body)
                 } else {
-                    VStack(spacing: 4) {
-                        Text(Self.roundLabels[product.id] ?? product.displayPrice)
-                            .font(.system(.callout, design: .serif))
-                            .foregroundStyle(Theme.ink)
-
-                        if isMostPopular {
-                            Text("Most popular")
-                                .font(.caption2)
-                                .foregroundStyle(Theme.muted)
-                        }
-                    }
+                    Text(Self.roundLabels[product.id] ?? product.displayPrice)
+                        .font(.system(.callout, design: .serif))
+                        .foregroundStyle(Theme.ink)
                 }
             }
             .frame(maxWidth: .infinity)
