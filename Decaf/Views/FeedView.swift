@@ -35,7 +35,7 @@ struct FeedView: View {
                 store: tipStore,
                 dismiss: { showingTipTier1 = false },
                 title: "Enjoying Decaf?",
-                message: "Tips from people who love the app help us grow the collection, get it in front of more people, and uphold our promise of no ads."
+                message: "Tips from people who love the app help us grow the collection, get it in front of more people, and uphold our promise of no ads. We really appreciate any contribution."
             )
         }
         .sheet(isPresented: $showingTipTier2) {
