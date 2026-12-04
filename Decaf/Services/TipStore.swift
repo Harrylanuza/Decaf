@@ -65,6 +65,12 @@ final class TipStore {
         }
     }
 
+    /// Forgets the last successful purchase so a tip from an earlier sheet
+    /// can't be mistaken for one made in the sheet that's opening now.
+    func clearLastPurchase() {
+        lastPurchasedProductID = nil
+    }
+
     private func checkVerified<T>(_ result: VerificationResult<T>) throws -> T {
         switch result {
         case .unverified:
