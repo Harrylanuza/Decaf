@@ -187,6 +187,11 @@ struct ArtworkCard: View {
         let item = FavoriteItem(from: artwork)
         context.insert(item)
         animateSaveCup()
+        TipTrigger.incrementPaintingsSaved()
+        if TipTrigger.checkTier2() {
+            TipTrigger.markTier2Shown()
+            onSaveTriggeredTip?()
+        }
         // Download and cache the image so the cup works offline.
         Task {
             if let path = try? await ImageStore.save(
