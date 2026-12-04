@@ -43,7 +43,7 @@ struct FeedView: View {
                 store: tipStore,
                 dismiss: { showingTipTier2 = false },
                 title: "You've saved 25 paintings.",
-                message: "That means a lot to us. If you've gotten something out of Decaf, this is our one last ask — a small tip goes a long way. Thank you for spending time here.",
+                message: "That means a lot to us. If you've gotten something out of Decaf, this is our one last ask. Any amount is deeply appreciated, and thank you for spending time here.",
                 dismissLabel: "No thank you"
             )
         }
