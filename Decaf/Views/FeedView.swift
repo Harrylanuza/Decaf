@@ -71,7 +71,11 @@ struct FeedView: View {
                 }
             },
             onSaveTriggeredTip: {
-                showingTipTier2 = true
+                // Let the save-cup animation finish before the sheet slides up.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(1))
+                    showingTipTier2 = true
+                }
             }
         )
         .ignoresSafeArea(edges: .top)
