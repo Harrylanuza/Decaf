@@ -72,8 +72,14 @@ struct FeedView: View {
             },
             onSaveTriggeredTip: {
                 // Let the save-cup animation finish before the sheet slides up.
+                // Tier 2 is only marked shown here, once we know the sheet will
+                // present: skip it if Tier 1 is up, and re-check eligibility in
+                // case another save already showed it during the delay.
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(1))
+                    if showingTipTier1 { return }
+                    guard TipTrigger.checkTier2() else { return }
+                    TipTrigger.markTier2Shown()
                     showingTipTier2 = true
                 }
             }

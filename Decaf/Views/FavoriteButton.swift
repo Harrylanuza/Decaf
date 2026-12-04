@@ -43,7 +43,6 @@ struct FavoriteButton: View {
             onSave?()
             TipTrigger.incrementPaintingsSaved()
             if TipTrigger.checkTier2() {
-                TipTrigger.markTier2Shown()
                 onSaveTriggeredTip?()
             }
             // Download and cache the image in the background so the artwork

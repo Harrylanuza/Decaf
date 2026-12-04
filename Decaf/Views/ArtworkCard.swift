@@ -189,7 +189,6 @@ struct ArtworkCard: View {
         animateSaveCup()
         TipTrigger.incrementPaintingsSaved()
         if TipTrigger.checkTier2() {
-            TipTrigger.markTier2Shown()
             onSaveTriggeredTip?()
         }
         // Download and cache the image so the cup works offline.
